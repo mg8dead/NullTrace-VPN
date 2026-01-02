@@ -1,0 +1,343 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VPN_APP.MainPage"
+             BackgroundColor="{StaticResource OffBlack}">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,*,Auto,Auto,Auto,Auto" 
+              RowSpacing="30"
+              Padding="20,60,20,40">
+
+            <!-- Header -->
+            <StackLayout Grid.Row="0" 
+                         Orientation="Horizontal" 
+                         HorizontalOptions="Center"
+                         Spacing="10">
+                <Label Text="NullTrace"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       VerticalOptions="Center"/>
+                <Label Text="VPN"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}"
+                       VerticalOptions="Center"/>
+            </StackLayout>
+
+            <!-- Main VPN Control Card -->
+            <Border Grid.Row="1"
+                    StrokeThickness="0"
+                    BackgroundColor="{StaticResource DarkGray}"
+                    Padding="0"
+                    Margin="0,20,0,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="30"/>
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="{StaticResource Primary}"
+                            Offset="0,10"
+                            Radius="20"
+                            Opacity="0.3"/>
+                </Border.Shadow>
+                
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                      Padding="40,50,40,50"
+                      RowSpacing="30">
+                    
+                    <!-- Status Indicator -->
+                    <StackLayout Grid.Row="0" 
+                                 Orientation="Horizontal"
+                                 HorizontalOptions="Center"
+                                 Spacing="10">
+                        <Ellipse WidthRequest="12"
+                                 HeightRequest="12"
+                                 Fill="{StaticResource DarkGrayLight}">
+                            <Ellipse.Shadow>
+                                <Shadow Brush="{StaticResource Primary}"
+                                        Offset="0,0"
+                                        Radius="8"
+                                        Opacity="0.8"/>
+                            </Ellipse.Shadow>
+                        </Ellipse>
+                        <Label x:Name="StatusLabel"
+                               Text="Отключено"
+                               FontSize="16"
+                               TextColor="{StaticResource Gray300}"
+                               VerticalOptions="Center"/>
+                    </StackLayout>
+
+                    <!-- Large Connect Button -->
+                    <Border Grid.Row="1"
+                            StrokeThickness="2"
+                            Stroke="{StaticResource Primary}"
+                            BackgroundColor="Transparent"
+                            Padding="0"
+                            WidthRequest="200"
+                            HeightRequest="200"
+                            HorizontalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="100"/>
+                        </Border.StrokeShape>
+                        <Border.Shadow>
+                            <Shadow Brush="{StaticResource Primary}"
+                                    Offset="0,0"
+                                    Radius="30"
+                                    Opacity="0.5"/>
+                        </Border.Shadow>
+                        
+                        <Button x:Name="ConnectButton"
+                                Text="●"
+                                FontSize="80"
+                                TextColor="{StaticResource Primary}"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                CornerRadius="100"
+                                WidthRequest="200"
+                                HeightRequest="200"
+                                Clicked="OnConnectButtonClicked"/>
+                    </Border>
+
+                    <!-- Server Location Info -->
+                    <StackLayout Grid.Row="2" 
+                                 HorizontalOptions="Center"
+                                 Spacing="5">
+                        <Label Text="Сервер"
+                              FontSize="12"
+                              TextColor="{StaticResource Gray400}"
+                              HorizontalOptions="Center"/>
+                        <Label x:Name="ServerLabel"
+                               Text="Не выбран"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalOptions="Center"/>
+                    </StackLayout>
+
+                    <!-- Connection Stats -->
+                    <Grid Grid.Row="3"
+                          ColumnDefinitions="*,*"
+                          ColumnSpacing="20">
+                        <StackLayout Grid.Column="0"
+                                     HorizontalOptions="Center"
+                                     Spacing="5">
+                            <Label Text="IP Адрес"
+                                  FontSize="11"
+                                  TextColor="{StaticResource Gray400}"
+                                  HorizontalOptions="Center"/>
+                            <Label x:Name="IpLabel"
+                                   Text="---"
+                                   FontSize="14"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"/>
+                        </StackLayout>
+                        <StackLayout Grid.Column="1"
+                                     HorizontalOptions="Center"
+                                     Spacing="5">
+                            <Label Text="Время"
+                                  FontSize="11"
+                                  TextColor="{StaticResource Gray400}"
+                                  HorizontalOptions="Center"/>
+                            <Label x:Name="TimeLabel"
+                                   Text="00:00"
+                                   FontSize="14"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"/>
+                        </StackLayout>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Quick Actions -->
+            <Grid Grid.Row="2"
+                  ColumnDefinitions="*,*"
+                  ColumnSpacing="15">
+                
+                <!-- Select Server Button -->
+                <Border Grid.Column="0"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource DarkGrayLight}"
+                        BackgroundColor="{StaticResource DarkGray}"
+                        Padding="20,15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15"/>
+                    </Border.StrokeShape>
+                    <Button Text="Выбрать сервер"
+                            FontSize="14"
+                            TextColor="White"
+                            BackgroundColor="Transparent"
+                            BorderWidth="0"
+                            Clicked="OnSelectServerClicked"/>
+                </Border>
+
+                <!-- Settings Button -->
+                <Border Grid.Column="1"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource DarkGrayLight}"
+                        BackgroundColor="{StaticResource DarkGray}"
+                        Padding="20,15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15"/>
+                    </Border.StrokeShape>
+                    <Button Text="Настройки"
+                            FontSize="14"
+                            TextColor="White"
+                            BackgroundColor="Transparent"
+                            BorderWidth="0"
+                            Clicked="OnSettingsClicked"/>
+                </Border>
+            </Grid>
+
+            <!-- Stats Card -->
+            <Border Grid.Row="3"
+                    StrokeThickness="1"
+                    Stroke="{StaticResource DarkGrayLight}"
+                    BackgroundColor="{StaticResource DarkGray}"
+                    Padding="25,20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20"/>
+                </Border.StrokeShape>
+                
+                <Grid RowDefinitions="Auto,Auto"
+                      RowSpacing="20">
+                    <Label Grid.Row="0"
+                           Text="Статистика"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+                    
+                    <Grid Grid.Row="1"
+                          ColumnDefinitions="*,*,*"
+                          ColumnSpacing="15">
+                        <StackLayout Grid.Column="0"
+                                     HorizontalOptions="Center"
+                                     Spacing="8">
+                            <Label Text="↓"
+                                  FontSize="24"
+                                  TextColor="{StaticResource Primary}"
+                                  HorizontalOptions="Center"/>
+                            <Label x:Name="DownloadLabel"
+                                   Text="0 MB/s"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray300}"
+                                   HorizontalOptions="Center"/>
+                        </StackLayout>
+                        <StackLayout Grid.Column="1"
+                                     HorizontalOptions="Center"
+                                     Spacing="8">
+                            <Label Text="↑"
+                                  FontSize="24"
+                                  TextColor="{StaticResource Primary}"
+                                  HorizontalOptions="Center"/>
+                            <Label x:Name="UploadLabel"
+                                   Text="0 MB/s"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray300}"
+                                   HorizontalOptions="Center"/>
+                        </StackLayout>
+                        <StackLayout Grid.Column="2"
+                                     HorizontalOptions="Center"
+                                     Spacing="8">
+                            <Label Text="📊"
+                                  FontSize="24"
+                                  HorizontalOptions="Center"/>
+                            <Label x:Name="DataLabel"
+                                   Text="0 MB"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray300}"
+                                   HorizontalOptions="Center"/>
+                        </StackLayout>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Features List -->
+            <StackLayout Grid.Row="4"
+                         Spacing="12">
+                <!-- Feature 1 -->
+                <Border StrokeThickness="1"
+                        Stroke="{StaticResource DarkGrayLight}"
+                        BackgroundColor="{StaticResource DarkGray}"
+                        Padding="20,15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15"/>
+                    </Border.StrokeShape>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="15">
+                        <Label Grid.Column="0"
+                               Text="🔒"
+                               FontSize="24"
+                               VerticalOptions="Center"/>
+                        <StackLayout Grid.Column="1"
+                                     Spacing="3">
+                            <Label Text="Защита данных"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="White"/>
+                            <Label Text="Шифрование AES-256"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray400}"/>
+                        </StackLayout>
+                    </Grid>
+                </Border>
+                
+                <!-- Feature 2 -->
+                <Border StrokeThickness="1"
+                        Stroke="{StaticResource DarkGrayLight}"
+                        BackgroundColor="{StaticResource DarkGray}"
+                        Padding="20,15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15"/>
+                    </Border.StrokeShape>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="15">
+                        <Label Grid.Column="0"
+                               Text="🌐"
+                               FontSize="24"
+                               VerticalOptions="Center"/>
+                        <StackLayout Grid.Column="1"
+                                     Spacing="3">
+                            <Label Text="Глобальная сеть"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="White"/>
+                            <Label Text="50+ серверов по всему миру"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray400}"/>
+                        </StackLayout>
+                    </Grid>
+                </Border>
+                
+                <!-- Feature 3 -->
+                <Border StrokeThickness="1"
+                        Stroke="{StaticResource DarkGrayLight}"
+                        BackgroundColor="{StaticResource DarkGray}"
+                        Padding="20,15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15"/>
+                    </Border.StrokeShape>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="15">
+                        <Label Grid.Column="0"
+                               Text="⚡"
+                               FontSize="24"
+                               VerticalOptions="Center"/>
+                        <StackLayout Grid.Column="1"
+                                     Spacing="3">
+                            <Label Text="Высокая скорость"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="White"/>
+                            <Label Text="Без ограничений трафика"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray400}"/>
+                        </StackLayout>
+                    </Grid>
+                </Border>
+            </StackLayout>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
